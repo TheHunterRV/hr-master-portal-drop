@@ -1,0 +1,337 @@
+{
+  "nextIds": {
+    "users": 5,
+    "employees": 8,
+    "attendance": 5,
+    "leaves": 3,
+    "payroll": 4,
+    "recruitment": 3,
+    "candidates": 3,
+    "documents": 3
+  },
+  "users": [
+    {
+      "id": 1,
+      "uid": "local_seed_admin",
+      "email": "admin@demo-portal.com",
+      "password": "5aaaaaf2b1298724af11687037fe8a8f:2ce90c63726f1e249589aacc5a62cd91c983270528259b99aa80ff2756d05726cfee24b6f256c6cf248442561b7107889d07cfcd2afe67d2ef213a47d4d000b9",
+      "role": "admin",
+      "name": "Demo Administrator",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "uid": "local_seed_hr",
+      "email": "hr@demo-portal.com",
+      "password": "5aaaaaf2b1298724af11687037fe8a8f:2ce90c63726f1e249589aacc5a62cd91c983270528259b99aa80ff2756d05726cfee24b6f256c6cf248442561b7107889d07cfcd2afe67d2ef213a47d4d000b9",
+      "role": "hr",
+      "name": "Demo HR Specialist",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 3,
+      "uid": "local_seed_employee",
+      "email": "employee@demo-portal.com",
+      "password": "5aaaaaf2b1298724af11687037fe8a8f:2ce90c63726f1e249589aacc5a62cd91c983270528259b99aa80ff2756d05726cfee24b6f256c6cf248442561b7107889d07cfcd2afe67d2ef213a47d4d000b9",
+      "role": "admin",
+      "name": "Demo Employee",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 4,
+      "uid": "local_user_4d2a80c3c627b9e7",
+      "email": "newuser_7749@company.com",
+      "password": "be80137dc4504e8c23dfc8c6a1369598:8a8905587bed47c1a054665d55ecc12e2082d543686bce8e3a62d3f222cdd888163ef9cd1f15d791421a8f84ba1d0fc4bea69d4779ea5d6bdf21bbff7c6a2d1a",
+      "name": "New User",
+      "role": "employee",
+      "createdAt": "2026-12-01T08:57:02.750Z"
+    }
+  ],
+  "employees": [
+    {
+      "id": 1,
+      "userId": 1,
+      "employeeId": "EMP-0001",
+      "firstName": "Demo",
+      "lastName": "Administrator",
+      "email": "admin@demo-portal.com",
+      "phone": "+1 555-0101",
+      "department": "Operations",
+      "designation": "VP of Operations",
+      "status": "active",
+      "joiningDate": "2024-01-15",
+      "salary": 12000,
+      "emergencyContactName": "Alex Morgan",
+      "emergencyContactPhone": "+1 555-0191",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "employeeId": "EMP-0002",
+      "firstName": "Demo",
+      "lastName": "HR Specialist",
+      "email": "hr@demo-portal.com",
+      "phone": "+1 555-0102",
+      "department": "HR",
+      "designation": "People Operations Lead",
+      "status": "active",
+      "joiningDate": "2024-03-10",
+      "salary": 8500,
+      "emergencyContactName": "Jordan Lee",
+      "emergencyContactPhone": "+1 555-0192",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "employeeId": "EMP-0003",
+      "firstName": "Demo",
+      "lastName": "Employee",
+      "email": "employee@demo-portal.com",
+      "phone": "+1 555-0103",
+      "department": "Engineering",
+      "designation": "Software Engineer",
+      "status": "active",
+      "joiningDate": "2025-02-01",
+      "salary": 9200,
+      "emergencyContactName": "Taylor Brooks",
+      "emergencyContactPhone": "+1 555-0193",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 4,
+      "userId": null,
+      "employeeId": "EMP-0004",
+      "firstName": "Sophia",
+      "lastName": "Alvarez",
+      "email": "sophia.alvarez@company.com",
+      "phone": "+1 555-0104",
+      "department": "HR",
+      "designation": "Talent Acquisition Partner",
+      "status": "active",
+      "joiningDate": "2024-06-20",
+      "salary": 7800,
+      "emergencyContactName": "Carlos Alvarez",
+      "emergencyContactPhone": "+1 555-0194",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 5,
+      "userId": null,
+      "employeeId": "EMP-0005",
+      "firstName": "Liam",
+      "lastName": "Patel",
+      "email": "liam.patel@company.com",
+      "phone": "+1 555-0105",
+      "department": "Engineering",
+      "designation": "Senior Backend Engineer",
+      "status": "active",
+      "joiningDate": "2023-11-05",
+      "salary": 11000,
+      "emergencyContactName": "Priya Patel",
+      "emergencyContactPhone": "+1 555-0195",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 6,
+      "userId": null,
+      "employeeId": "EMP-0006",
+      "firstName": "Jackson",
+      "lastName": "Ono",
+      "email": "jackson.ono@company.com",
+      "phone": "+1 555-0106",
+      "department": "Sales",
+      "designation": "Account Executive",
+      "status": "active",
+      "joiningDate": "2024-09-12",
+      "salary": 7400,
+      "emergencyContactName": "Kenji Ono",
+      "emergencyContactPhone": "+1 555-0196",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 7,
+      "userId": null,
+      "employeeId": "EMP-0007",
+      "firstName": "Isabella",
+      "lastName": "Garcia",
+      "email": "isabella.garcia@company.com",
+      "phone": "+1 555-0107",
+      "department": "Marketing",
+      "designation": "Product Marketing Manager",
+      "status": "active",
+      "joiningDate": "2025-01-08",
+      "salary": 8100,
+      "emergencyContactName": "Elena Garcia",
+      "emergencyContactPhone": "+1 555-0197",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": 1,
+      "employeeId": 1,
+      "date": "2026-06-12",
+      "clockIn": "08:52:00",
+      "clockOut": "17:15:00",
+      "status": "present",
+      "overtime": 15,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "employeeId": 2,
+      "date": "2026-06-12",
+      "clockIn": "08:58:00",
+      "clockOut": "17:00:00",
+      "status": "present",
+      "overtime": 0,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 3,
+      "employeeId": 3,
+      "date": "2026-06-12",
+      "clockIn": "09:02:00",
+      "clockOut": "17:30:00",
+      "status": "present",
+      "overtime": 30,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 4,
+      "employeeId": 5,
+      "date": "2026-06-12",
+      "clockIn": "09:14:00",
+      "clockOut": "17:45:00",
+      "status": "late",
+      "overtime": 45,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "leaves": [
+    {
+      "id": 1,
+      "employeeId": 3,
+      "leaveType": "Annual Leave",
+      "startDate": "2026-06-22",
+      "endDate": "2026-06-24",
+      "reason": "Family travel",
+      "status": "pending",
+      "approvedBy": null,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "employeeId": 6,
+      "leaveType": "Sick Leave",
+      "startDate": "2026-06-10",
+      "endDate": "2026-06-11",
+      "reason": "Dental appointment and recovery",
+      "status": "approved",
+      "approvedBy": 2,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "payroll": [
+    {
+      "id": 1,
+      "employeeId": 1,
+      "month": "2026-06",
+      "basicSalary": 12000,
+      "allowances": 600,
+      "deductions": 180,
+      "tax": 1200,
+      "netSalary": 11220,
+      "status": "paid",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "employeeId": 2,
+      "month": "2026-06",
+      "basicSalary": 8500,
+      "allowances": 425,
+      "deductions": 128,
+      "tax": 850,
+      "netSalary": 7947,
+      "status": "paid",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 3,
+      "employeeId": 3,
+      "month": "2026-06",
+      "basicSalary": 9200,
+      "allowances": 460,
+      "deductions": 138,
+      "tax": 920,
+      "netSalary": 8602,
+      "status": "unpaid",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "recruitment": [
+    {
+      "id": 1,
+      "title": "Senior Full-Stack Engineer",
+      "department": "Engineering",
+      "description": "Build and maintain TypeScript, React, Node.js, and PostgreSQL enterprise services.",
+      "status": "open",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "title": "People Operations Specialist",
+      "department": "HR",
+      "description": "Coordinate onboarding, benefits administration, and employee relations.",
+      "status": "open",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "candidates": [
+    {
+      "id": 1,
+      "jobId": 1,
+      "name": "Maya Lin",
+      "email": "maya.lin@example.com",
+      "resumeContent": "6 years of experience with React, Node.js, TypeScript, PostgreSQL, and cloud deployments.",
+      "aiScore": null,
+      "aiFeedback": null,
+      "status": "applied",
+      "interviewDate": null,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "jobId": 2,
+      "name": "Noah Bennett",
+      "email": "noah.bennett@example.com",
+      "resumeContent": "4 years in HR operations, payroll compliance, and ATS recruiting workflows.",
+      "aiScore": 84,
+      "aiFeedback": "Strong alignment with HR operations and compliance requirements.",
+      "status": "screening",
+      "interviewDate": null,
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "employeeId": 3,
+      "name": "Employment_Agreement.pdf",
+      "type": "Contract",
+      "content": "Signed full-time employment agreement.",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    },
+    {
+      "id": 2,
+      "employeeId": 2,
+      "name": "HR_Compliance_Cert.pdf",
+      "type": "Certificate",
+      "content": "SHRM-CP certification record.",
+      "createdAt": "2026-12-01T08:56:55.210Z"
+    }
+  ]
+}

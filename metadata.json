@@ -1,0 +1,5 @@
+{
+  "name": "TDO",
+  "description": "Enterprise workspace manager featuring digital directories, RDBMS payroll processing, shift clocking, leave requests trackers, and automated recruitment resume screening.",
+  "requestFramePermissions": []
+}

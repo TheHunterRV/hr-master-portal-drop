@@ -1,0 +1,77 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-sans: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-mono: Consolas, "Liberation Mono", monospace;
+  --color-white: #fbfaf6;
+  --color-slate-50: #efeee8;
+  --color-slate-100: #e8e8df;
+  --color-slate-200: #d5d8cb;
+  --color-slate-400: #6b766e;
+  --color-slate-500: #546259;
+  --color-slate-800: #25413a;
+  --color-slate-900: #17322b;
+  --color-slate-950: #102720;
+  --color-gray-100: #e8e8df;
+  --color-gray-200: #d5d8cb;
+  --color-gray-400: #6b766e;
+  --color-gray-500: #546259;
+  --color-indigo-50: #e7eee7;
+  --color-indigo-100: #dbe8df;
+  --color-indigo-200: #c2d6c9;
+  --color-indigo-300: #a3c6b5;
+  --color-indigo-400: #8fbca7;
+  --color-indigo-500: #467762;
+  --color-indigo-600: #32624f;
+  --color-indigo-700: #265443;
+  --color-indigo-800: #204636;
+  --color-indigo-900: #183b2e;
+  --color-indigo-950: #142f26;
+}
+
+body { background: var(--color-slate-50); color: var(--color-slate-900); }
+:focus-visible { outline: 2px solid var(--color-indigo-500); outline-offset: 3px; }
+
+.workspace-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(100%, 58rem);
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+}
+
+.workspace-intro {
+  display: flex;
+  min-height: 31rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(1.75rem, 5vw, 3.25rem);
+  background: var(--color-slate-900);
+  color: var(--color-white);
+}
+
+.workspace-title {
+  font: 400 clamp(2.4rem, 5.2vw, 4rem)/1.04 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.workspace-form {
+  align-self: center;
+  padding: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+.workspace-input {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid #aab5aa;
+  border-radius: 2px;
+  background: var(--color-white);
+}
+
+.skeleton-line { height: .75rem; background: var(--color-slate-200); border-radius: 2px; }
+
+@media (max-width: 640px) {
+  .workspace-login { grid-template-columns: minmax(0, 1fr); }
+  .workspace-intro { min-height: auto; gap: 1.75rem; }
+}
