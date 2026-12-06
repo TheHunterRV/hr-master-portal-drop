@@ -9,27 +9,27 @@ const sqlDbName = process.env.SQL_DB_NAME;
 const user = process.env.SQL_ADMIN_USER;
 const password = process.env.SQL_ADMIN_PASSWORD;
 
-if (!sqlHost) {
+const databaseUrl = process.env.DATABASE_URL;
+
+if (!databaseUrl && !sqlHost) {
   throw new Error("SQL_HOST must be set in environment variables.");
 }
-if (!sqlDbName) {
+if (!databaseUrl && !sqlDbName) {
   throw new Error("SQL_DB_NAME must be set in environment variables.");
 }
-if (!user) {
+if (!databaseUrl && !user) {
   throw new Error("SQL_ADMIN_USER must be set in environment variables.");
 }
-if (!password) {
+if (!databaseUrl && !password) {
   throw new Error("SQL_ADMIN_PASSWORD must be set in environment variables.");
 }
-
-console.log(`Using user: ${user} to connect to database for schema update.`);
 
 export default defineConfig({
   schema: "./src/db/schema.ts",
   out: "./drizzle", // Output directory for migrations.
   dialect: "postgresql",
   schemaFilter: ["public"],
-  dbCredentials: {
+  dbCredentials: databaseUrl ? { url: databaseUrl } : {
     host: sqlHost,
     user: user,
     password: password,

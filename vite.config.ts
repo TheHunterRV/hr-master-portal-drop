@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
   return {
+    define: { __HOSTED_PORTAL__: JSON.stringify(mode === "vercel") },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext.tsx';
 import { DashboardView } from './DashboardView.tsx';
 import { PolicyLinks } from './PolicyPages.tsx';
 
+declare const __HOSTED_PORTAL__: boolean;
+
 const DEMO_ACCOUNTS = [
   { role: 'employee', label: 'Employee', email: 'employee@demo-portal.com', password: 'Password123!', name: 'Demo Employee' },
   { role: 'hr', label: 'HR', email: 'hr@demo-portal.com', password: 'Password123!', name: 'Demo HR Specialist' },
@@ -25,7 +27,7 @@ export function LoginView() {
     } catch (failure: unknown) {
       const msg = failure instanceof Error ? failure.message : 'Sign-in failed. Please try again.';
       if (msg.includes('auth/unauthorized-domain')) {
-        setError('Google Sign-In is not authorized on localhost. Use email/password sign-in or one of the instant demo logins below.');
+        setError('Google Sign-In is unavailable for this domain. Use your portal email and password or contact your administrator.');
       } else {
         setError(msg);
       }
@@ -128,6 +130,7 @@ export function LoginView() {
             Continue with Google
           </button>
 
+          {!__HOSTED_PORTAL__ && (<>
           <div className="mt-5 border-t border-slate-200 pt-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Instant Demo Access</p>
             <div className="mt-2 grid grid-cols-3 gap-2">
@@ -158,6 +161,7 @@ export function LoginView() {
           >
             {register ? 'Back to sign in' : 'Create an account'}
           </button>
+          </>)}
           <footer className="mt-6 border-t border-slate-200 pt-4 text-slate-700"><PolicyLinks /></footer>
         </section>
       </div>

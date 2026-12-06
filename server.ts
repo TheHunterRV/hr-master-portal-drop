@@ -1,12 +1,8 @@
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
+import "dotenv/config";
 import { GoogleGenAI, Type } from "@google/genai";
 import { eq, and, desc, sql } from "drizzle-orm";
-import * as dotenv from "dotenv";
-
-// Load configuration
-dotenv.config();
 
 // Initialize DB and Schema with full extension imports for ES Module resolution
 import { db } from "./src/db/index.ts";
@@ -24,7 +20,7 @@ import { requireAuth, AuthRequest } from "./src/middleware/auth.ts";
 import { getLocalDb, isUsingLocalStore, saveLocalDb, setUseLocalStore } from "./src/db/local-store.ts";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "127.0.0.1";
 
 app.use(express.json());
@@ -62,6 +58,7 @@ app.get("/api/health", (req, res) => {
 
 // 0. AUTHENTICATION ENDPOINTS
 app.post("/api/auth/signup", async (req, res) => {
+  if (process.env.VERCEL) return res.sendStatus(403);
   try {
     const { email, password, name, role } = req.body;
     if (!email || !password) {
@@ -294,6 +291,7 @@ app.get("/api/me", requireAuth, async (req: AuthRequest, res) => {
 
 // Update role trigger (dev utility / fast user toggling)
 app.put("/api/me/role", requireAuth, async (req: AuthRequest, res) => {
+  if (process.env.VERCEL) return res.sendStatus(403);
   try {
     const { role } = req.body;
     if (!role || !['employee', 'hr', 'admin'].includes(role)) {
@@ -1920,9 +1918,9 @@ async function seedDefaultAccounts() {
   }
 }
 
-async function startServer() {
+export async function startServer() {
   let postgresAvailable = false;
-  if (process.env.SQL_HOST && process.env.SQL_DB_NAME) {
+  if (process.env.DATABASE_URL || (process.env.SQL_HOST && process.env.SQL_DB_NAME)) {
     try {
       await db.select({ id: users.id }).from(users).limit(1);
       postgresAvailable = true;
@@ -1940,7 +1938,8 @@ async function startServer() {
   }
 
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
+    const { createServer } = await import("vite");
+    const vite = await createServer({
       server: { host: HOST, middlewareMode: true },
       appType: "spa",
     });
@@ -1958,4 +1957,4 @@ async function startServer() {
   });
 }
 
-startServer();
+export default app;

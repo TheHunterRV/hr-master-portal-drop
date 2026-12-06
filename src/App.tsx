@@ -14,6 +14,8 @@ import { LoginView } from './components/LoginView.tsx';
 
 import { LogOut, Menu, X } from 'lucide-react';
 
+declare const __HOSTED_PORTAL__: boolean;
+
 function AppContent() {
   const { user, dbUser, token, loading, logout, updateRole } = useAuth();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
@@ -73,7 +75,7 @@ function AppContent() {
                 </div>
               </div>
               <div className="pt-1.5 border-t border-slate-700/30">
-                <select
+                {__HOSTED_PORTAL__ ? <p className="text-xs capitalize text-slate-300">{currentRole}</p> : <select
                   value={currentRole}
                   onChange={async (e) => {
                     await updateRole(e.target.value);
@@ -84,7 +86,7 @@ function AppContent() {
                   <option value="employee">Employee View</option>
                   <option value="hr">HR Specialist</option>
                   <option value="admin">Admin Level</option>
-                </select>
+                </select>}
               </div>
             </div>
           </div>
@@ -154,7 +156,7 @@ function AppContent() {
                 </div>
               </div>
               <div className="pt-1.5 border-t border-slate-750">
-                <select
+                {__HOSTED_PORTAL__ ? <p className="text-xs capitalize text-slate-300">{currentRole}</p> : <select
                   value={currentRole}
                   onChange={async (e) => {
                     await updateRole(e.target.value);
@@ -165,7 +167,7 @@ function AppContent() {
                   <option value="employee">Employee View</option>
                   <option value="hr">HR Specialist</option>
                   <option value="admin">Admin Level</option>
-                </select>
+                </select>}
               </div>
             </div>
 

@@ -1,6 +1,10 @@
 import crypto from 'crypto';
 
-const SECRET = process.env.JWT_SECRET || 'super-secure-hr-master-portal-local-key-secret-2026';
+function signingSecret(): string {
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  if (process.env.VERCEL) throw new Error('JWT_SECRET is required on Vercel.');
+  return 'super-secure-hr-master-portal-local-key-secret-2026';
+}
 
 export interface LocalTokenPayload {
   uid: string;
@@ -12,7 +16,7 @@ export function signToken(payload: LocalTokenPayload): string {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const signature = crypto
-    .createHmac('sha256', SECRET)
+    .createHmac('sha256', signingSecret())
     .update(`${header}.${body}`)
     .digest('base64url');
   return `local_${header}.${body}.${signature}`;
@@ -27,7 +31,7 @@ export function verifyToken(token: string): LocalTokenPayload | null {
     const [header, body, signature] = parts;
     
     const expectedSignature = crypto
-      .createHmac('sha256', SECRET)
+      .createHmac('sha256', signingSecret())
       .update(`${header}.${body}`)
       .digest('base64url');
       

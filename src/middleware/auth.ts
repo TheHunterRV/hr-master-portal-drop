@@ -1,6 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
 import { adminAuth } from '../lib/firebase-admin.ts';
 import { getOrCreateUser } from '../db/users.ts';
+import { db } from '../db/index.ts';
+import { users } from '../db/schema.ts';
+import { eq } from 'drizzle-orm';
 import { verifyToken } from '../lib/auth-helpers.ts';
 
 export interface AuthRequest extends Request {
@@ -42,11 +45,11 @@ export const requireAuth = async (
     }
     
     // Sync with Postgres database and fetch user profile with correct ID & Role
-    const dbUser = await getOrCreateUser(
-      decodedToken.uid, 
-      decodedToken.email || '', 
-      decodedToken.name || ''
-    );
+    const dbUser = process.env.VERCEL
+      ? (await db.select().from(users).where(eq(users.uid, decodedToken.uid)).limit(1))[0]
+      : await getOrCreateUser(decodedToken.uid, decodedToken.email || '', decodedToken.name || '');
+
+    if (!dbUser) return res.status(403).json({ error: 'This account has not been enabled for the HR portal.' });
     
     req.userSession = {
       id: dbUser.id,
